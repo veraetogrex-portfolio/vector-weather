@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T66 VECTOR Weather — rain at 17:00 on four screens</title>
+<link rel="stylesheet" href="_shared/nocturne.css">
+<link rel="stylesheet" href="../style.css">
+<style>
+  /* the light weather app from ../, in Nocturne type */
+  #stage{background:#EFF5F8}
+  #stage .vw{position:absolute;left:0;top:0;--font:var(--f-text)}
+  body.autoplay #stage :focus-visible{outline:none}
+  body.autoplay #li-cursor{transition:none}   /* visible from frame one, no fade at the loop seam */
+  #li-cursor{filter:drop-shadow(0 4px 10px rgba(24,50,71,.4))}
+  #li-cursor svg{transform:scale(1.5);transform-origin:4px 3px}   /* the hand stays readable in a phone-sized reel */
+  #li-cursor.down svg{transform:scale(1.3)}
+  .li-ripple{display:none}   /* the response lives in the UI, no ring on the cursor */
+</style>
+</head>
+<body>
+<div id="stage" data-title="T66 VECTOR Weather — rain at 17:00" data-url="veraetogrex-portfolio.github.io/vector-weather/rain">
+  <section class="vw" aria-label="VECTOR Weather" data-assets="../assets/"></section>
+</div>
+<script src="_shared/stage.js"></script>
+<script src="../script.js"></script>
+<script>
+const app = document.querySelector('.vw').vw;
+const at = (sel, dx = 0, dy = 0) => { const r = Stage.rect(document.querySelector(sel)); return [r.cx + dx, r.cy + dy]; };
+const OUT = [1478, 600];   // in from the right edge on the line of the hours, out the same way: frames 0 and 758 have no hand
+// one hour across four screens, clicks on the frames of the brief: 17:00 88, Open radar 194, 18:00 300, Week 406, Cities 547,
+// View today's forecast 653; still from 741 (frame 758 = frame 0). Camera keys live in _reels/T66/reel.json.
+const F = f => f * 1000 / 60;
+Stage.init({
+  reset: () => app.reset(),
+  cursorStart: OUT,
+  async demo(s) {
+    const t0 = performance.now() + (s.autoplay ? 35 : 0);   // the reel runner shoots frame 0 40 ms after the demo starts: count frames from frame 0, 5 ms early
+    const go = async (target, frame, opts = {}) => { await s.move(target, F(frame) - (performance.now() - t0), opts); };   // arrive on the frame, wherever the last step left off
+    const press = async (frame) => { await s.until(t0, F(frame) - 70); await s.click(null, { hold: 70 }); };   // the press lands 70 ms before the frame, the UI answers on it
+    s.cursor.set(...OUT);
+    await s.until(t0, F(53));
+    // Today: in from the right along the hours to 17:00, picked on 88; by 118 the rain band is on the pin and it reads 14° · 80%
+    await go(at('[data-v="today"] [data-hour="17"] b', 8, 4), 83, { arc: .03, ease: s.ease.out });
+    await go(at('[data-v="today"] [data-hour="17"] b', 2, 2), 86, { arc: 0, ease: s.ease.linear });
+    await press(88);
+    await go(at('[data-v="today"] [data-hour="17"] .vw-ht', -6, 0), 118, { arc: .02 });   // up the cell while the card and the map answer
+    await go(at('[data-v="today"] [data-o="rain"]', 6, 2), 156, { arc: .04 });          // past Rain chance 80%
+    await go(at('[data-v="today"] [data-go="radar"]', -24, 2), 190, { arc: .04 });
+    await press(194);                                     // Open radar: the same hour on the large map
+    // Radar: over the map to the San Francisco pin, down to 18:00 on the timeline, picked on 300
+    await go(at('[data-v="radar"] [data-pin="sf"] > i', 36, 52), 252, { arc: .05 });
+    await go(at('.vw-tl-b[data-hour="18"] i', 2, 2), 296, { arc: .04 });
+    await press(300);                                     // 18:00: the band moves east, the pin stays
+    await go(at('.vw-tl-b[data-hour="18"] b', 0, 4), 330, { arc: .02 });
+    await go(at('.vw-nav-b[data-go="week"]', -20, 2), 402, { arc: .06 });
+    await press(406);                                     // Week
+    // Week: along the bars 16:00 → 17:00 → 18:00, each names its hour under the hand, then to Cities
+    await go(at('.vw-wb:nth-child(17) i', 0, -12), 466, { arc: .05 });
+    await go(at('.vw-wb:nth-child(18) i', 0, -12), 486, { arc: 0, ease: s.ease.linear });
+    await go(at('.vw-wb:nth-child(19) i', 0, -12), 504, { arc: 0, ease: s.ease.linear });
+    await go(at('.vw-nav-b[data-go="cities"]', -20, 2), 543, { arc: .06 });
+    await press(547);                                     // Cities at Wed, Dec 9 · 17:00
+    // Cities: San Francisco 80% → Oakland 20% → back to View today's forecast
+    await go(at('[data-city="sf"] .vw-crain > b', -6, 22), 590, { arc: .04 });
+    await go(at('[data-city="oak"] .vw-crain > b', -6, 22), 618, { arc: 0, ease: s.ease.linear });
+    await go(at('[data-today]', -40, 2), 649, { arc: .05 });
+    await press(653);                                     // View today's forecast: Today at Now, the first frame
+    await go(OUT, 745, { arc: .03, ease: s.ease.linear });   // out the right edge at an even pace: the hand crosses the window edge about frame 740, frames 741–758 are frame 0
+    s.cursor.hide();
+    await s.until(t0, F(759));
+  },
+});
+</script>
+</body>
+</html>
