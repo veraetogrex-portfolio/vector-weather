@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VECTOR WEATHER · Find the hour</title><link rel="stylesheet" href="style.css"></head>
+<body><main id="fit"><div id="app" data-tab="rain">
+  <div id="scene"><canvas id="cv" width="1440" height="1373"></canvas></div>
+  <header><b class="logo">V</b><h1>Best hour on the lake</h1><span class="t2">Sat, Sep 26</span><button id="now">Back to now</button><img src="assets/mina.jpg" alt="Mina"></header>
+
+  <section id="big" aria-live="polite"><p id="lab"></p><strong id="num"></strong></section>
+  <button id="sun" role="slider" aria-label="Time of day" aria-valuemin="1080" aria-valuemax="1200"></button>
+
+  <section class="pane" id="p-rain"><div class="bars" id="bars"></div><div class="dryline" id="dry"><span>Dry</span></div>
+    <button id="knob" role="slider" aria-label="Hour" aria-valuemin="840" aria-valuemax="1260"><i></i><b id="kt"></b></button></section>
+
+  <section class="pane" id="p-wind"><svg id="map" viewBox="0 0 1312 330"></svg>
+    <button id="pin" role="slider" aria-label="Place on the lake" aria-valuemin="0" aria-valuemax="100"><b id="pl"></b></button></section>
+
+  <section class="pane" id="p-light"><div class="sky" id="sky"></div><div class="marks"><span>6 PM</span><span>6:30</span><span>7 PM</span><span>7:30</span><span>8 PM</span></div><i id="skym"></i></section>
+
+  <section id="plan"><div class="stops"><div><b>6:24 PM</b><span>Leave, 48 min drive</span></div><div class="hot"><b>7:12 PM</b><span>Sunset, no wind</span></div><div><b>9 PM</b><span>Rain is back</span></div><i id="line"><u></u></i></div>
+    <button id="cta"><svg viewBox="0 0 24 24"><path d="M6 9.500a6 6 0 0 1 12 0c0 5.500 2 6.500 2 7.500H4c0-1 2-2 2-7.500Z"/><path d="M10 20.500h4"/></svg><span id="ctat">Remind me at 6:24 PM</span></button></section>
+
+  <nav id="tabs"><i id="hl"></i>
+    <button data-tab="rain"><svg viewBox="0 0 24 24"><path d="M7 14.500a4.500 4.500 0 1 1 .8-8.900 5.500 5.500 0 0 1 10.300 2.200A3.500 3.500 0 0 1 17.500 14.500Z"/><path d="M8 18l-1 2.500M12.500 18l-1 2.500M17 18l-1 2.500"/></svg><span>Rain</span></button>
+    <button data-tab="wind"><svg viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 1 0-3-3M3 13h15.500a3 3 0 1 1-3 3M3 17h7a2.300 2.300 0 1 1-2.300 2.300"/></svg><span>Wind</span></button>
+    <button data-tab="light"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></svg><span>Light</span></button>
+    <button data-tab="plan"><svg viewBox="0 0 24 24"><rect x="4" y="5.500" width="16" height="14.500" rx="3"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/></svg><span>Plan</span></button></nav>
+</div></main><script src="scene.js"></script><script src="script.js"></script></body></html>

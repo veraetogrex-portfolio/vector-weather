@@ -15,6 +15,7 @@ One app, one repo. Each folder is a working copy of the app with one of its feat
 | Feature | Live demo | Code |
 |---|---|---|
 | Rain at 17:00: one hourly forecast on Today, Radar, Week and Cities, the rain band moving across a map of the bay | [vector-weather/rain](https://veraetogrex-portfolio.github.io/vector-weather/rain/) | [`rain/`](rain/) |
+| Best hour on the lake: drag the time, the shore and the sun until it is dry, calm and golden, then get the plan | [vector-weather/hour](https://veraetogrex-portfolio.github.io/vector-weather/hour/) | [`hour/`](hour/) |
 
 ## License
 
